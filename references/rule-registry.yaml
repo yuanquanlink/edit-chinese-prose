@@ -1,0 +1,96 @@
+version: "3.0.0-rc7"
+status: "active_candidate"
+# BLOCK entries are binding review candidates where a deterministic scanner exists.
+# Protected quotations, code, and mandatory source text require contextual exemption.
+# Other BLOCK entries are model/editor obligations, not proof of automated detection.
+dimensions:
+  origin: [USER_HARD, USER_PREFERENCE, OPTIONAL_UNCONFIRMED, EMPIRICAL, DOMAIN, INTEGRITY, SAFETY]
+  evidence: [N/A, E0, E1, E2, E3, X]
+  action: [BLOCK, PRESERVE, AUTO_EDIT, SUGGEST, REPORT, IGNORE, OPT_IN_REPORT]
+personal_rules:
+  - {id: PERS-001, name: binary_negation_contrast, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: PERS-002, name: mechanical_two_sided_balance, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: PERS-003, name: hollow_fixed_phrases, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: PERS-004, name: mechanical_signposting, origin: USER_PREFERENCE, evidence: N/A, action: AUTO_EDIT, severity: S2}
+  - {id: PERS-005, name: empty_emphasis_and_meta_narration, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: PERS-006, name: fact_and_viewpoint_integrity, origin: USER_HARD, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: PERS-007, name: mechanical_structural_isomorphism, origin: USER_PREFERENCE, evidence: N/A, action: AUTO_EDIT, severity: S2}
+  - {id: PERS-008, name: author_voice_preservation, origin: USER_HARD, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: PERS-009, name: artificial_humanization_artifacts, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: PERS-010, name: optional_character_scan, origin: OPTIONAL_UNCONFIRMED, evidence: N/A, action: OPT_IN_REPORT, severity: S3, enabled_by_default: false}
+  - {id: PERS-011, name: cross_task_preference_inheritance, origin: USER_HARD, evidence: N/A, action: BLOCK, severity: S0}
+general_rules:
+  - {id: GEN-001, name: empty_opening, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-002, name: prompt_restatement, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-003, name: unsupported_intensifiers, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S2}
+  - {id: GEN-004, name: connector_stacking, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-005, name: synonym_rotation, origin: EMPIRICAL, evidence: E0, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-006, name: long_pre_modifiers, origin: EMPIRICAL, evidence: E0, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-007, name: abstract_noun_stacking, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-008, name: empty_signposting, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-009, name: conclusion_restatement, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-010, name: paragraph_isomorphism, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S2}
+  - {id: GEN-011, name: heading_fragmentation, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-012, name: list_inflation, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-013, name: claim_repetition, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-014, name: evidence_strength_inflation, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-015, name: source_attribution_loss, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-016, name: causal_overreach, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-017, name: scope_condition_loss, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-018, name: modality_inflation, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-019, name: defensive_qualification_stacking, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-020, name: metaphor_overload, origin: EMPIRICAL, evidence: E0, action: REPORT, severity: S3}
+  - {id: GEN-021, name: sentence_fragmentation, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-022, name: sentence_embedding_overload, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-023, name: over_smoothed_transitions, origin: EMPIRICAL, evidence: E1, action: SUGGEST, severity: S3}
+  - {id: GEN-024, name: risk_information_weakening, origin: SAFETY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-025, name: register_mismatch, origin: DOMAIN, evidence: N/A, action: AUTO_EDIT, severity: S2}
+  - {id: GEN-026, name: terminology_drift, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-027, name: citation_fabrication, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: GEN-028, name: low_value_detail_padding, origin: EMPIRICAL, evidence: E1, action: AUTO_EDIT, severity: S2}
+
+domain_rules:
+  - {id: ACAD-001, name: research_question_and_contribution, origin: USER_PREFERENCE, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: ACAD-002, name: claim_evidence_alignment, origin: USER_PREFERENCE, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: ACAD-003, name: planned_vs_exploratory_analysis, origin: USER_PREFERENCE, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: ACAD-004, name: complete_material_results, origin: USER_PREFERENCE, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: ACAD-005, name: writing_review_separation, origin: USER_PREFERENCE, evidence: N/A, action: PRESERVE, severity: S1}
+  - {id: ACAD-006, name: specific_limitations, origin: USER_PREFERENCE, evidence: N/A, action: PRESERVE, severity: S1}
+  - {id: ACAD-007, name: research_attribute_labels, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: FIN-001, name: point_in_time_temporal_integrity, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: FIN-002, name: financial_metric_integrity, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: FIN-003, name: operating_driver_transmission, origin: DOMAIN, evidence: N/A, action: PRESERVE, severity: S1}
+  - {id: FIN-004, name: earnings_quality_integrity, origin: DOMAIN, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: FIN-005, name: valuation_assumption_integrity, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: FIN-006, name: expectation_source_integrity, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: FIN-007, name: risk_and_falsification_conditions, origin: DOMAIN, evidence: N/A, action: PRESERVE, severity: S0}
+  - {id: BIZ-001, name: contractual_rights_and_obligations, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+  - {id: TECH-001, name: technical_specification_integrity, origin: INTEGRITY, evidence: N/A, action: BLOCK, severity: S0}
+
+meta_trace_candidates:
+  - {id: META-001, name: assistant_identity_leakage, origin: EMPIRICAL, evidence: E0, action: REPORT, severity: S2}
+  - {id: META-002, name: process_narration_leakage, origin: EMPIRICAL, evidence: E0, action: REPORT, severity: S2}
+  - {id: META-003, name: ui_thinking_residue, origin: EMPIRICAL, evidence: E0, action: REPORT, severity: S2}
+  - {id: META-004, name: assistant_closing_residue, origin: EMPIRICAL, evidence: E0, action: REPORT, severity: S3}
+
+workflow_modules:
+  - id: PWR-001
+    name: positive_writing_model
+    type: editing_guidance
+    reference: references/06-positive-writing-model.md
+    execution: MODEL_OR_HUMAN
+    integrity_required: true
+  - id: PVG-001
+    name: paragraph_value_gate
+    type: review_gate
+    reference: references/07-paragraph-value-gate.md
+    diagnostic_script: scripts/paragraph_value.py
+    automatic_deletion: false
+    final_decision: MODEL_OR_HUMAN
+  - id: NAT-001
+    name: naturalness_blind_review
+    type: external_evaluation
+    reference: references/08-naturalness-blind-review.md
+    diagnostic_script: scripts/naturalness_eval.py
+    min_human_reviews_per_variant: 2
+    clean_holdout_required_for_efficacy_claim: true

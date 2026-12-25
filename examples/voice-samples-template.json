@@ -1,0 +1,16 @@
+{
+  "profile_id": "user_default",
+  "samples": [
+    {
+      "sample_id": "sample-placeholder-1",
+      "genre": "finance",
+      "source_type": "pending_user_sample",
+      "user_confirmed": false,
+      "authorship": "unknown",
+      "edited_by_model": null,
+      "date": null,
+      "text": "",
+      "notes": "待用户提供并确认本人原始写作样本；占位项禁止计入校准样本。"
+    }
+  ]
+}
